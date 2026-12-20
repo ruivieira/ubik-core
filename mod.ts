@@ -1,4 +1,4 @@
-/** Public API for `@rui/ubik-core`. */
+/** Public API for `@ruivieira/ubik-core`. */
 export { commandDetail, commandFailureMessage, run } from "./process/run.ts";
 export type {
   CommandExecOptions,
@@ -10,3 +10,22 @@ export type {
 } from "./process/run.ts";
 export { NODE_COMMAND_STREAM_LIMIT, nodeCommandRunner } from "./process/node-run.ts";
 export type { NodeCommandRunnerOptions } from "./process/node-run.ts";
+export { Github } from "./git/github.ts";
+export type {
+  GithubPrActivity,
+  GithubPrQueueCoverage,
+  GithubPrQueueItem,
+  GithubPrQueueOptions,
+  GithubPrQueueResult,
+  PullRequest,
+  PullRequestClonePlan,
+  PullRequestMetadata,
+} from "./git/github.ts";
+export {
+  gitEnvironment,
+  isPlainBranchName,
+  pathExists,
+  runGit,
+  tryGit,
+} from "./git/run.ts";
+export type { GitResult } from "./git/run.ts";

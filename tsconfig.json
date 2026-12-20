@@ -19,7 +19,8 @@
   },
   "include": [
     "mod.ts",
-    "process/**/*.ts"
+    "process/**/*.ts",
+    "git/**/*.ts"
   ],
   "exclude": [
     "dist",

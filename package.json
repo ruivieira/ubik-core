@@ -1,6 +1,6 @@
 {
   "name": "@ruivieira/ubik-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Core runtime utilities shared across ubik projects",
   "license": "AGPL-3.0-or-later",
   "type": "module",
@@ -18,6 +18,14 @@
     "./process/node-run": {
       "types": "./dist/process/node-run.d.ts",
       "import": "./dist/process/node-run.js"
+    },
+    "./git/github": {
+      "types": "./dist/git/github.d.ts",
+      "import": "./dist/git/github.js"
+    },
+    "./git/run": {
+      "types": "./dist/git/run.d.ts",
+      "import": "./dist/git/run.js"
     }
   },
   "files": [
