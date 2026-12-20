@@ -1,7 +1,7 @@
 # ubik-core
 
 Core utilities shared across ubik projects, published to npm as
-`@rui/ubik-core` for Node and Bun.
+`@ruivieira/ubik-core` for Node and Bun.
 
 ## Process execution
 
@@ -14,9 +14,9 @@ Core utilities shared across ubik projects, published to npm as
   and optional stdin input.
 
 ```ts
-import { nodeCommandRunner, run } from "@rui/ubik-core";
+import { nodeCommandRunner, run } from "@ruivieira/ubik-core";
 // or narrowly:
-import { run } from "@rui/ubik-core/process/run";
+import { run } from "@ruivieira/ubik-core/process/run";
 
 const runner = nodeCommandRunner();
 const { stdout } = await run(runner, "git", ["status", "--short"]);
@@ -25,9 +25,9 @@ const { stdout } = await run(runner, "git", ["status", "--short"]);
 ## Installation
 
 ```sh
-npm install @rui/ubik-core
+npm install @ruivieira/ubik-core
 # or
-bun add @rui/ubik-core
+bun add @ruivieira/ubik-core
 ```
 
 ## Development
