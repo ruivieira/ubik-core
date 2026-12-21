@@ -1,6 +1,6 @@
 {
   "name": "@ruivieira/ubik-core",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Core runtime utilities shared across ubik projects",
   "license": "AGPL-3.0-or-later",
   "type": "module",
@@ -30,6 +30,10 @@
     "./git/run": {
       "types": "./dist/git/run.d.ts",
       "import": "./dist/git/run.js"
+    },
+    "./containers/types": {
+      "types": "./dist/containers/types.d.ts",
+      "import": "./dist/containers/types.js"
     }
   },
   "files": [

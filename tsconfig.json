@@ -21,7 +21,8 @@
     "mod.ts",
     "paths.ts",
     "process/**/*.ts",
-    "git/**/*.ts"
+    "git/**/*.ts",
+    "containers/**/*.ts"
   ],
   "exclude": [
     "dist",

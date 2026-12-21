@@ -30,3 +30,13 @@ export {
   tryGit,
 } from "./git/run.ts";
 export type { GitResult } from "./git/run.ts";
+export type {
+  ImageMetadata,
+  ImageReference,
+  InspectionFailure,
+  InspectionOutcome,
+  InspectImageInput,
+  InspectResult,
+  LayerMetadata,
+  MissingImage,
+} from "./containers/types.ts";
