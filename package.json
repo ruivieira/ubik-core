@@ -11,6 +11,10 @@
       "types": "./dist/mod.d.ts",
       "import": "./dist/mod.js"
     },
+    "./paths": {
+      "types": "./dist/paths.d.ts",
+      "import": "./dist/paths.js"
+    },
     "./process/run": {
       "types": "./dist/process/run.d.ts",
       "import": "./dist/process/run.js"

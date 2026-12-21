@@ -19,6 +19,7 @@
   },
   "include": [
     "mod.ts",
+    "paths.ts",
     "process/**/*.ts",
     "git/**/*.ts"
   ],

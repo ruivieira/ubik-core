@@ -1,4 +1,5 @@
 /** Public API for `@ruivieira/ubik-core`. */
+export { expandHomePath } from "./paths.ts";
 export { commandDetail, commandFailureMessage, run } from "./process/run.ts";
 export type {
   CommandExecOptions,
