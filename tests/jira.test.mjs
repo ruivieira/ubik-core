@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomInt, randomUUID } from "node:crypto";
 import {
   Jira,
   JiraError,
@@ -16,6 +16,8 @@ const BASE = "https://jira.example.com";
 // client passes it through untouched instead of resolving it through the
 // assignable-user search.
 const CLOUD_ACCOUNT_ID = randomBytes(12).toString("hex");
+// The org-scoped form (`orgId:uuid`) Jira Cloud also accepts as an account ID.
+const ORG_SCOPED_ACCOUNT_ID = `${randomInt(10000, 99999)}:${randomUUID()}`;
 
 /** A fetch stub: records calls and answers from a routing table. */
 function stubFetch(routes) {
@@ -169,6 +171,11 @@ test("a v2 instance receives a string description, a v3 instance an ADF document
   assert.equal(cloudBody.fields.description.content.length, 2);
   assert.deepEqual(cloudBody.fields.assignee, { accountId: CLOUD_ACCOUNT_ID });
   assert.equal(cloud.calls.find((call) => call.path === "/rest/api/3/issue").authorization.startsWith("Bearer "), true);
+
+  // The org-scoped form also passes through without an assignable-user lookup.
+  await cloud.jira.createIssue({ project: "B", issueType: "Task", summary: "s", assignee: ORG_SCOPED_ACCOUNT_ID });
+  const orgScopedBody = cloud.calls.filter((call) => call.path === "/rest/api/3/issue" && call.method === "POST").at(-1).body;
+  assert.deepEqual(orgScopedBody.fields.assignee, { accountId: ORG_SCOPED_ACCOUNT_ID });
 });
 
 test("ADF conversion handles headings, bullet lists, and empty input", () => {
