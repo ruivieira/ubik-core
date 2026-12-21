@@ -24,6 +24,31 @@ export type {
 } from "./git/github.ts";
 export { Git } from "./git/run.ts";
 export type { GitResult } from "./git/run.ts";
+export {
+  Jira,
+  JiraError,
+  parseJiraCliConfig,
+  resolveJiraConfigFromEnv,
+  toAdfDocument,
+  validateJiraBaseUrl,
+} from "./jira/jira.ts";
+export type {
+  JiraAddedComment,
+  JiraCommentInput,
+  JiraCreateInput,
+  JiraCreatedIssue,
+  JiraCredentials,
+  JiraFetch,
+  JiraIssueOptions,
+  JiraOptions,
+  JiraRawIssue,
+  JiraSearchInput,
+  JiraSearchPage,
+  JiraTransition,
+  JiraTransitionInput,
+  JiraTransitionResult,
+  JiraUpdateInput,
+} from "./jira/jira.ts";
 export type {
   ImageMetadata,
   ImageReference,

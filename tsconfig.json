@@ -22,6 +22,7 @@
     "paths.ts",
     "process/**/*.ts",
     "git/**/*.ts",
+    "jira/**/*.ts",
     "containers/**/*.ts"
   ],
   "exclude": [

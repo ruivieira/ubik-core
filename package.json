@@ -31,6 +31,14 @@
       "types": "./dist/git/run.d.ts",
       "import": "./dist/git/run.js"
     },
+    "./jira": {
+      "types": "./dist/jira/jira.d.ts",
+      "import": "./dist/jira/jira.js"
+    },
+    "./jira/types": {
+      "types": "./dist/jira/types.d.ts",
+      "import": "./dist/jira/types.js"
+    },
     "./containers/types": {
       "types": "./dist/containers/types.d.ts",
       "import": "./dist/containers/types.js"
@@ -54,5 +62,9 @@
   "devDependencies": {
     "@types/node": "^22.10.2",
     "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "undici": "^6.21.0",
+    "yaml": "^2.9.1"
   }
 }
