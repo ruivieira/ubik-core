@@ -2,7 +2,7 @@ import { access, mkdir, writeFile } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
 import { join } from "node:path";
 import { run, type CommandOutputHandler, type CommandRunner } from "@ruivieira/ubik-core";
-import { runGit } from "./run.ts";
+import { Git } from "./run.ts";
 
 /**
  * Identifies a GitHub pull request using its repository coordinates and
@@ -219,7 +219,7 @@ export class Github {
     await mkdir(join(checkoutPath, ".."), { recursive: true });
     await mkdir(checkoutPath);
     options.onProgress?.(`Cloning ${fullName}...`);
-    await runGit(
+    await Git.run(
       runner,
       ["clone", "--progress", `https://github.com/${fullName}.git`, checkoutPath],
       { signal, onOutput: options.onOutput },
@@ -227,13 +227,13 @@ export class Github {
     options.onProgress?.(`Checking out PR #${pullRequest.number} at its exact head...`);
     await Github.gh(runner, ["pr", "checkout", pullRequest.url, "--repo", fullName, "--detach"], signal, checkoutPath);
     options.onProgress?.("Verifying checked-out commit...");
-    const checkedOutHead = (await runGit(runner, ["rev-parse", "HEAD"], { signal, cwd: checkoutPath })).trim();
+    const checkedOutHead = (await Git.run(runner, ["rev-parse", "HEAD"], { signal, cwd: checkoutPath })).trim();
     if (checkedOutHead !== metadata.headRefOid) {
       throw new Error(`Checkout head ${checkedOutHead} does not match PR head ${metadata.headRefOid}.`);
     }
     if (metadata.baseRefName) {
       options.onProgress?.(`Fetching base branch ${metadata.baseRefName}...`);
-      await runGit(
+      await Git.run(
         runner,
         ["fetch", "--progress", "origin", "--", metadata.baseRefName],
         { signal, cwd: checkoutPath, onOutput: options.onOutput },

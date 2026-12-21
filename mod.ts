@@ -22,13 +22,7 @@ export type {
   PullRequestClonePlan,
   PullRequestMetadata,
 } from "./git/github.ts";
-export {
-  gitEnvironment,
-  isPlainBranchName,
-  pathExists,
-  runGit,
-  tryGit,
-} from "./git/run.ts";
+export { Git } from "./git/run.ts";
 export type { GitResult } from "./git/run.ts";
 export type {
   ImageMetadata,

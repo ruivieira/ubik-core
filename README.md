@@ -59,20 +59,30 @@ const { stdout } = await run(runner, "git", ["status", "--short"]);
 
 The one way the git modules run git: a shared environment, a throwing wrapper
 for the steps that must succeed, and a result-shaped wrapper for the probes
-whose failure is an answer.
+whose failure is an answer. `Git` is a namespace, not a client: every
+operation is static and takes the `CommandRunner` it should use, so the caller
+owns the transport and the tests supply a fake.
 
-- `gitEnvironment()` — the environment every git command here runs with:
+- `Git.environment()` — the environment every git command here runs with:
   `GIT_TERMINAL_PROMPT=0` turns a would-be credential hang into a fast failure,
   and `GIT_PAGER`/`PAGER` keep captured output unpagged.
-- `runGit(runner, args, options)` — run git and return its stdout; a non-zero
+- `Git.run(runner, args, options)` — run git and return its stdout; a non-zero
   exit throws.
-- `tryGit(runner, args, options)` — run git keeping the exit status instead of
-  throwing, returning a `GitResult` (`ok`, `code`, `stdout`, `stderr`); a spawn
-  failure is a failed command, not an exception.
-- `pathExists(path)` — `lstat`-based existence probe that only swallows
+- `Git.try(runner, args, options)` — run git keeping the exit status instead
+  of throwing, returning a `GitResult` (`ok`, `code`, `stdout`, `stderr`); a
+  spawn failure is a failed command, not an exception.
+- `Git.pathExists(path)` — `lstat`-based existence probe that only swallows
   `ENOENT`.
-- `isPlainBranchName(branch)` — rejects branch names that could be mistaken for
-  options or ranges (leading `-`, internal whitespace, `..`, untrimmed input).
+- `Git.isPlainBranchName(branch)` — rejects branch names that could be
+  mistaken for options or ranges (leading `-`, internal whitespace, `..`,
+  untrimmed input).
+
+```ts
+import { Git } from "@ruivieira/ubik-core";
+
+const stdout = await Git.run(runner, ["status", "--short"], { cwd: repo });
+const head = await Git.try(runner, ["rev-parse", "HEAD"], { cwd: repo });
+```
 
 ### GitHub — `git/github.ts`
 
@@ -80,7 +90,7 @@ whose failure is an answer.
 `CommandRunner` it should use, so the caller owns the transport and the tests
 supply a fake. All GitHub access goes through the `gh` CLI, so it requires an
 authenticated `gh`. It is read-only against GitHub — nothing here mutates a
-repository or a pull request.
+repository or a pull request. Git commands inside it go through `Git.run`.
 
 - `Github.parsePullRequest(value)` — parse a GitHub pull-request URL or
   `OWNER/REPOSITORY#NUMBER` shorthand into a `PullRequest`.
