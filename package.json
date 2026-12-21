@@ -23,6 +23,14 @@
       "types": "./dist/process/node-run.d.ts",
       "import": "./dist/process/node-run.js"
     },
+    "./ast": {
+      "types": "./dist/ast/ast.d.ts",
+      "import": "./dist/ast/ast.js"
+    },
+    "./ast/types": {
+      "types": "./dist/ast/types.d.ts",
+      "import": "./dist/ast/types.js"
+    },
     "./git/github": {
       "types": "./dist/git/github.d.ts",
       "import": "./dist/git/github.js"

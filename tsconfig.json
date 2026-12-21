@@ -22,6 +22,7 @@
     "paths.ts",
     "process/**/*.ts",
     "git/**/*.ts",
+    "ast/**/*.ts",
     "jira/**/*.ts",
     "containers/**/*.ts"
   ],
